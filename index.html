@@ -11,22 +11,10 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-:root {
-–bg: #2d3548;
-–bar: #202938;
-–border: #151c27;
-–editor: #3a4459;
-–accent: #4a9eff;
-–red: #e05555;
-–muted: #7a8299;
-–text: #ffffff;
-–btn-text: #c8cdd8;
-}
-
 body {
-background-color: var(–bg);
-color: var(–text);
-font-family: -apple-system, BlinkMacSystemFont, ‘SF Pro Text’, sans-serif;
+background-color: #2d3548;
+color: #fff;
+font-family: -apple-system, BlinkMacSystemFont, ‘Segoe UI’, sans-serif;
 display: flex;
 flex-direction: column;
 height: 100dvh;
@@ -35,299 +23,199 @@ position: fixed;
 width: 100%;
 }
 
-/* ── TOP BAR ── */
 .topbar {
 display: flex;
 align-items: center;
 justify-content: space-between;
 padding: calc(10px + env(safe-area-inset-top)) 14px 10px 14px;
-background-color: var(–bar);
-border-bottom: 0.5px solid var(–border);
+background-color: #202938;
+border-top: 0.5px solid #151c27;
+border-bottom: 0.5px solid #151c27;
 flex-shrink: 0;
-z-index: 10;
 }
 
-.stats {
-display: flex;
-gap: 20px;
-}
+.stats { display: flex; gap: 20px; }
 
-.stat-item {
-display: flex;
-flex-direction: column;
-gap: 3px;
-}
+.stat-item { display: flex; flex-direction: column; gap: 3px; }
 
 .stat-label {
 font-size: 11px;
-color: var(–text);
+color: #ffffff;
 font-weight: 500;
 letter-spacing: 0.8px;
+font-family: -apple-system, ‘SF Pro Text’, BlinkMacSystemFont, sans-serif;
 }
 
 .stat-value {
 font-size: 16px;
 font-weight: 300;
-color: var(–text);
-line-height: 1;
-font-variant-numeric: tabular-nums;
+color: #ffffff;
+line-height: 1.0;
+font-family: -apple-system, ‘SF Pro Display’, BlinkMacSystemFont, sans-serif;
 }
 
-/* ── SOCIAL RINGS ── */
 .social-icons {
 display: flex;
 gap: 6px;
 align-items: center;
+margin-left: auto;
 }
 
-.social-icon-wrap {
-position: relative;
-width: 44px;
-height: 44px;
-}
+.social-icon-wrap { position: relative; width: 44px; height: 44px; }
 
 .social-icon-wrap svg.ring {
-position: absolute;
-top: 0; left: 0;
+position: absolute; top: 0; left: 0;
 width: 44px; height: 44px;
 transform: rotate(-90deg);
 pointer-events: none;
 }
 
 .social-icon-wrap svg.ring circle.track {
-fill: none;
-stroke: #1a2030;
-stroke-width: 5;
+fill: none; stroke: #1a2030; stroke-width: 5;
 }
 
 .social-icon-wrap svg.ring circle.progress {
-fill: none;
-stroke: #5b7fa6;
-stroke-width: 5;
+fill: none; stroke: #5b7fa6; stroke-width: 5;
 stroke-linecap: butt;
 transition: stroke-dashoffset 0.2s, stroke 0.2s;
 }
 
-.social-icon-wrap svg.ring circle.progress.full {
-stroke: var(–red);
-}
+.social-icon-wrap svg.ring circle.progress.full { stroke: #e05555; }
 
 .social-icon-wrap a {
-position: absolute;
-top: 5px; left: 5px;
+position: absolute; top: 5px; left: 5px;
 width: 34px; height: 34px;
 border-radius: 50%;
 background-color: #232b3e;
-display: flex;
-align-items: center;
-justify-content: center;
-text-decoration: none;
-color: #fff;
-font-size: 14px;
+display: flex; align-items: center; justify-content: center;
+text-decoration: none; color: #fff; font-size: 14px;
 }
 
-/* ── ACTION BAR (replaces bottombar, sits ABOVE editor) ── */
-.actionbar {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 8px 20px;
-border-bottom: 0.5px solid var(–border);
-border-top: 0.5px solid var(–border);
-background-color: var(–bar);
-flex-shrink: 0;
-}
-
-.btn-action {
-font-size: 14px;
-background: none;
-border: none;
-cursor: pointer;
-font-family: inherit;
-font-weight: 400;
-padding: 6px 4px;
-border-radius: 6px;
-transition: opacity 0.15s;
--webkit-touch-callout: none;
-user-select: none;
-}
-
-.btn-action:active { opacity: 0.5; }
-
-.btn-delete { color: var(–red); }
-.btn-copy   { color: var(–btn-text); }
-.btn-paste  { color: var(–btn-text); }
-
-.keyboard-icon {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-cursor: pointer;
-padding: 4px;
-}
-
-/* ── EDITOR ── */
 .editor-area {
 flex: 1;
 display: flex;
 flex-direction: column;
-background-color: var(–editor);
+background-color: #3a4459;
 overflow: hidden;
-/* Keep safe area at bottom so text isn’t under home indicator */
-padding-bottom: env(safe-area-inset-bottom);
 }
 
-textarea {
+/* contenteditable вместо textarea — убирает системную плашку iOS */
+#editor {
 flex: 1;
 width: 100%;
 padding: 14px 16px;
 background: transparent;
 border: none;
 outline: none;
-color: var(–text);
-font-size: 15px;
-line-height: 1.65;
-resize: none;
-font-family: -apple-system, BlinkMacSystemFont, ‘SF Pro Text’, sans-serif;
-caret-color: var(–accent);
+color: #ffffff;
+font-size: 14px;
+line-height: 1.6;
+font-family: -apple-system, BlinkMacSystemFont, ‘Segoe UI’, sans-serif;
+caret-color: #1a7fff;
 overflow-y: auto;
 -webkit-overflow-scrolling: touch;
-/* Prevent iOS from showing its own edit toolbar over our buttons */
+white-space: pre-wrap;
+word-break: break-word;
 -webkit-user-select: text;
+user-select: text;
 }
 
-textarea::placeholder {
-color: var(–muted);
+#editor:empty::before {
+content: attr(data-placeholder);
+color: #7a8299;
+pointer-events: none;
 }
 
-/* ── MODAL ── */
-#typeModal {
-display: none;
-position: fixed;
-inset: 0;
-background: rgba(0,0,0,0.65);
-z-index: 100;
+.bottombar {
+display: flex;
+justify-content: space-between;
 align-items: center;
-justify-content: center;
-backdrop-filter: blur(4px);
--webkit-backdrop-filter: blur(4px);
+padding: 8px 20px calc(12px + env(safe-area-inset-bottom)) 20px;
+border-top: 0.5px solid #151c27;
+background-color: #202938;
+flex-shrink: 0;
+}
+
+.btn-delete {
+color: #d9534f; font-size: 14px;
+background: none; border: none; cursor: pointer;
+font-family: inherit; font-weight: 400;
+}
+
+.btn-copy, .btn-paste {
+color: #c8cdd8; font-size: 14px;
+background: none; border: none; cursor: pointer;
+font-family: inherit; font-weight: 400;
+}
+
+.keyboard-icon {
+display: inline-flex; align-items: center;
+justify-content: center; cursor: pointer;
+}
+
+/* MODAL */
+#typeModal {
+display: none; position: fixed; inset: 0;
+background: rgba(0,0,0,0.6); z-index: 100;
+align-items: center; justify-content: center;
 }
 
 .modal-box {
-background: var(–bar);
-border-radius: 16px;
-padding: 22px;
-width: 88%;
-max-width: 360px;
-box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+background: #202938; border-radius: 14px;
+padding: 20px; width: 88%; max-width: 360px;
 }
 
-.modal-title {
-font-size: 15px;
-font-weight: 600;
-margin-bottom: 14px;
-color: var(–text);
-}
+.modal-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: #fff; }
 
 .modal-textarea {
-width: 100%;
-height: 100px;
-background: var(–editor);
-border: none;
-border-radius: 10px;
-padding: 10px 12px;
-color: var(–text);
-font-size: 14px;
-resize: none;
-outline: none;
-font-family: inherit;
+width: 100%; height: 100px; background: #3a4459;
+border: none; border-radius: 8px; padding: 10px;
+color: #fff; font-size: 14px; resize: none; outline: none; font-family: inherit;
 }
 
-.modal-row {
-display: flex;
-align-items: center;
-gap: 10px;
-margin-top: 12px;
-}
-
-.modal-label {
-font-size: 13px;
-color: var(–muted);
-}
+.modal-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.modal-label { font-size: 13px; color: #aaa; }
 
 .modal-input {
-width: 80px;
-background: var(–editor);
-border: none;
-border-radius: 8px;
-padding: 7px 10px;
-color: var(–text);
-font-size: 14px;
-outline: none;
-font-family: inherit;
+width: 70px; background: #3a4459; border: none;
+border-radius: 6px; padding: 6px 10px;
+color: #fff; font-size: 14px; outline: none; font-family: inherit;
 }
 
-.modal-buttons {
-display: flex;
-gap: 10px;
-margin-top: 16px;
-}
+.modal-buttons { display: flex; gap: 10px; margin-top: 16px; }
 
 .modal-btn {
-flex: 1;
-border: none;
-border-radius: 10px;
-padding: 11px;
-font-size: 15px;
-font-weight: 600;
-cursor: pointer;
-font-family: inherit;
-transition: opacity 0.15s;
+flex: 1; border: none; border-radius: 8px; padding: 10px;
+font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit;
 }
-.modal-btn:active { opacity: 0.7; }
-.modal-btn-start  { background: var(–accent); color: #fff; }
-.modal-btn-cancel { background: var(–editor); color: var(–muted); }
+
+.modal-btn-start  { background: #4a9eff; color: #fff; }
+.modal-btn-cancel { background: #3a4459; color: #aaa; }
 
 #countdown {
-text-align: center;
-font-size: 32px;
-font-weight: 200;
-color: var(–accent);
-margin-top: 12px;
-display: none;
+text-align: center; font-size: 28px; font-weight: 300;
+color: #4a9eff; margin-top: 10px; display: none;
 }
 
-/* ── TOAST ── */
+/* TOAST */
 #toast {
 position: fixed;
-bottom: calc(20px + env(safe-area-inset-bottom));
+bottom: calc(60px + env(safe-area-inset-bottom));
 left: 50%;
-transform: translateX(-50%) translateY(10px);
+transform: translateX(-50%) translateY(6px);
 background: rgba(255,255,255,0.12);
 backdrop-filter: blur(10px);
 -webkit-backdrop-filter: blur(10px);
-color: #fff;
-padding: 8px 18px;
-border-radius: 20px;
-font-size: 13px;
-font-weight: 500;
-opacity: 0;
-transition: opacity 0.2s, transform 0.2s;
-pointer-events: none;
-white-space: nowrap;
-z-index: 200;
+color: #fff; padding: 7px 16px; border-radius: 20px;
+font-size: 13px; font-weight: 500;
+opacity: 0; transition: opacity 0.2s, transform 0.2s;
+pointer-events: none; white-space: nowrap; z-index: 200;
 }
-
-#toast.show {
-opacity: 1;
-transform: translateX(-50%) translateY(0);
-}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 
 </head>
 <body>
-
-<!-- TOP BAR -->
 
 <div class="topbar">
   <div class="stats">
@@ -360,31 +248,26 @@ transform: translateX(-50%) translateY(0);
   </div>
 </div>
 
-<!-- ACTION BAR — выше редактора, чтобы iOS не путал с системными кнопками -->
-
-<div class="actionbar">
-  <button class="btn-action btn-delete" id="btnDelete">Delete</button>
-  <button class="btn-action btn-copy"   id="btnCopy">Copy</button>
-  <button class="btn-action btn-paste"  id="btnPaste">Paste</button>
-  <span class="keyboard-icon" id="kbIcon">
-    <img id="kbImg" src="off.jpg" width="20" height="14" style="display:block;">
-  </span>
-</div>
-
-<!-- EDITOR -->
-
 <div class="editor-area">
-  <textarea
+  <div
     id="editor"
-    placeholder="Enter text here"
+    contenteditable="true"
+    data-placeholder="Enter text here"
     autocomplete="off"
     autocorrect="off"
     autocapitalize="off"
     spellcheck="false"
-  ></textarea>
+  ></div>
 </div>
 
-<!-- MODAL автотайпер -->
+<div class="bottombar">
+  <button class="btn-delete" id="btnDelete">Delete</button>
+  <button class="btn-copy"   id="btnCopy">Copy</button>
+  <button class="btn-paste"  id="btnPaste">Paste</button>
+  <span class="keyboard-icon" id="kbIcon">
+    <img id="kbImg" src="off.jpg" width="20" height="14" style="display:block;">
+  </span>
+</div>
 
 <div id="typeModal">
   <div class="modal-box">
@@ -402,8 +285,6 @@ transform: translateX(-50%) translateY(0);
   </div>
 </div>
 
-<!-- TOAST -->
-
 <div id="toast"></div>
 
 <script>
@@ -412,19 +293,22 @@ transform: translateX(-50%) translateY(0);
   const charCount = document.getElementById('charCount');
   const kbImg     = document.getElementById('kbImg');
   const toast     = document.getElementById('toast');
+  const bottombar = document.querySelector('.bottombar');
   const rings     = document.querySelectorAll('.social-icon-wrap');
   const CIRCUMFERENCE = 2 * Math.PI * 19;
 
-  // init rings
   rings.forEach(wrap => {
     const c = wrap.querySelector('circle.progress');
     c.setAttribute('stroke-dasharray', CIRCUMFERENCE);
     c.setAttribute('stroke-dashoffset', CIRCUMFERENCE);
   });
 
-  // update stats & rings
-  editor.addEventListener('input', () => {
-    const text = editor.value;
+  function getText() {
+    return editor.innerText || '';
+  }
+
+  function updateStats() {
+    const text = getText();
     const len  = text.length;
     charCount.textContent = len;
     wordCount.textContent = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
@@ -435,65 +319,62 @@ transform: translateX(-50%) translateY(0);
       circle.setAttribute('stroke-dashoffset', CIRCUMFERENCE * (1 - ratio));
       circle.classList.toggle('full', ratio >= 1);
     });
-  });
+  }
 
-  // keyboard icon toggle
+  editor.addEventListener('input', updateStats);
   editor.addEventListener('focus', () => { kbImg.src = 'on.jpg'; });
   editor.addEventListener('blur',  () => { kbImg.src = 'off.jpg'; });
 
-  // toast helper
   let toastTimer;
   function showToast(msg) {
     toast.textContent = msg;
     toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
   }
 
-  // action buttons — НЕ внутри textarea, поэтому iOS не показывает свою панель
   document.getElementById('btnDelete').addEventListener('click', () => {
-    editor.value = '';
-    wordCount.textContent = 0;
-    charCount.textContent = 0;
+    editor.innerText = '';
+    updateStats();
     showToast('Cleared');
   });
 
   document.getElementById('btnCopy').addEventListener('click', async () => {
-    if (!editor.value) return;
+    const text = getText();
+    if (!text) return;
     try {
-      await navigator.clipboard.writeText(editor.value);
+      await navigator.clipboard.writeText(text);
       showToast('Copied!');
-    } catch(e) {
-      // fallback
-      editor.select();
-      document.execCommand('copy');
-      showToast('Copied!');
-    }
+    } catch(e) { showToast('Copy failed'); }
   });
 
   document.getElementById('btnPaste').addEventListener('click', async () => {
     try {
       const text = await navigator.clipboard.readText();
-      editor.value += text;
-      editor.dispatchEvent(new Event('input'));
+      const sel = window.getSelection();
+      if (sel.rangeCount && editor.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+        const range = sel.getRangeAt(0);
+        range.deleteContents();
+        range.insertNode(document.createTextNode(text));
+        range.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } else {
+        editor.innerText += text;
+      }
+      updateStats();
       showToast('Pasted!');
-    } catch(e) {
-      showToast('Allow clipboard access');
-    }
+    } catch(e) { showToast('Allow clipboard access'); }
   });
 
-  // LinkedIn double-tap → автотайпер
   let lastTap = 0;
   document.getElementById('linkedinBtn').addEventListener('click', e => {
     e.preventDefault();
     const now = Date.now();
-    if (now - lastTap < 350) {
-      document.getElementById('typeModal').style.display = 'flex';
-    }
+    if (now - lastTap < 350) document.getElementById('typeModal').style.display = 'flex';
     lastTap = now;
   });
 
-  // modal
   document.getElementById('btnCancel').addEventListener('click', closeModal);
   document.getElementById('btnStart').addEventListener('click', startTyping);
 
@@ -520,13 +401,19 @@ transform: translateX(-50%) translateY(0);
         clearInterval(cd);
         countdown.style.display = 'none';
         closeModal();
-        editor.value = '';
+        editor.innerText = '';
         editor.focus();
         let i = 0;
         window._typeInterval = setInterval(() => {
           if (i >= text.length) { clearInterval(window._typeInterval); return; }
-          editor.value += text[i];
-          editor.dispatchEvent(new Event('input'));
+          editor.innerText += text[i];
+          updateStats();
+          const range = document.createRange();
+          const sel   = window.getSelection();
+          range.selectNodeContents(editor);
+          range.collapse(false);
+          sel.removeAllRanges();
+          sel.addRange(range);
           i++;
         }, msPerChar);
       } else {
@@ -535,7 +422,6 @@ transform: translateX(-50%) translateY(0);
     }, 1000);
   }
 
-  // visual viewport adjustment (keyboard resize)
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', adjustLayout);
     window.visualViewport.addEventListener('scroll', adjustLayout);
@@ -544,12 +430,10 @@ transform: translateX(-50%) translateY(0);
   function adjustLayout() {
     const vv = window.visualViewport;
     if (!vv) return;
-    // Push the whole app up by the keyboard height
-    const keyboardHeight = window.innerHeight - vv.height - vv.offsetTop;
-    document.body.style.height = vv.height + 'px';
-    document.body.style.top    = vv.offsetTop + 'px';
+    const offsetFromBottom = window.innerHeight - vv.height - vv.offsetTop;
+    bottombar.style.transform = `translateY(-${Math.max(0, offsetFromBottom)}px)`;
   }
 </script>
 
 </body>
-</html
+</html>
