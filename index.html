@@ -9,27 +9,42 @@
 <title>Word Counter</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-body {
-background-color: #2d3548;
-color: #fff;
-font-family: -apple-system, BlinkMacSystemFont, ‘Segoe UI’, sans-serif;
-display: flex;
-flex-direction: column;
-min-height: 100dvh;
-height: 100%;
-overflow: hidden;
+:root {
+–bg: #2d3548;
+–bar: #202938;
+–border: #151c27;
+–editor: #3a4459;
+–accent: #4a9eff;
+–red: #e05555;
+–muted: #7a8299;
+–text: #ffffff;
+–btn-text: #c8cdd8;
 }
 
+body {
+background-color: var(–bg);
+color: var(–text);
+font-family: -apple-system, BlinkMacSystemFont, ‘SF Pro Text’, sans-serif;
+display: flex;
+flex-direction: column;
+height: 100dvh;
+overflow: hidden;
+position: fixed;
+width: 100%;
+}
+
+/* ── TOP BAR ── */
 .topbar {
 display: flex;
 align-items: center;
 justify-content: space-between;
 padding: calc(10px + env(safe-area-inset-top)) 14px 10px 14px;
-background-color: #202938;
-border-top: 0.5px solid #151c27;
-border-bottom: 0.5px solid #151c27;
+background-color: var(–bar);
+border-bottom: 0.5px solid var(–border);
+flex-shrink: 0;
+z-index: 10;
 }
 
 .stats {
@@ -45,25 +60,24 @@ gap: 3px;
 
 .stat-label {
 font-size: 11px;
-color: #ffffff;
+color: var(–text);
 font-weight: 500;
 letter-spacing: 0.8px;
-font-family: -apple-system, ‘SF Pro Text’, BlinkMacSystemFont, sans-serif;
 }
 
 .stat-value {
 font-size: 16px;
 font-weight: 300;
-color: #ffffff;
-line-height: 1.0;
-font-family: -apple-system, ‘SF Pro Display’, BlinkMacSystemFont, sans-serif;
+color: var(–text);
+line-height: 1;
+font-variant-numeric: tabular-nums;
 }
 
+/* ── SOCIAL RINGS ── */
 .social-icons {
 display: flex;
 gap: 6px;
 align-items: center;
-margin-left: auto;
 }
 
 .social-icon-wrap {
@@ -75,8 +89,7 @@ height: 44px;
 .social-icon-wrap svg.ring {
 position: absolute;
 top: 0; left: 0;
-width: 44px;
-height: 44px;
+width: 44px; height: 44px;
 transform: rotate(-90deg);
 pointer-events: none;
 }
@@ -96,14 +109,13 @@ transition: stroke-dashoffset 0.2s, stroke 0.2s;
 }
 
 .social-icon-wrap svg.ring circle.progress.full {
-stroke: #e05555;
+stroke: var(–red);
 }
 
 .social-icon-wrap a {
 position: absolute;
 top: 5px; left: 5px;
-width: 34px;
-height: 34px;
+width: 34px; height: 34px;
 border-radius: 50%;
 background-color: #232b3e;
 display: flex;
@@ -114,16 +126,55 @@ color: #fff;
 font-size: 14px;
 }
 
-.divider {
-display: none;
+/* ── ACTION BAR (replaces bottombar, sits ABOVE editor) ── */
+.actionbar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 8px 20px;
+border-bottom: 0.5px solid var(–border);
+border-top: 0.5px solid var(–border);
+background-color: var(–bar);
+flex-shrink: 0;
 }
 
+.btn-action {
+font-size: 14px;
+background: none;
+border: none;
+cursor: pointer;
+font-family: inherit;
+font-weight: 400;
+padding: 6px 4px;
+border-radius: 6px;
+transition: opacity 0.15s;
+-webkit-touch-callout: none;
+user-select: none;
+}
+
+.btn-action:active { opacity: 0.5; }
+
+.btn-delete { color: var(–red); }
+.btn-copy   { color: var(–btn-text); }
+.btn-paste  { color: var(–btn-text); }
+
+.keyboard-icon {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+padding: 4px;
+}
+
+/* ── EDITOR ── */
 .editor-area {
 flex: 1;
 display: flex;
 flex-direction: column;
-background-color: #3a4459;
+background-color: var(–editor);
 overflow: hidden;
+/* Keep safe area at bottom so text isn’t under home indicator */
+padding-bottom: env(safe-area-inset-bottom);
 }
 
 textarea {
@@ -133,58 +184,150 @@ padding: 14px 16px;
 background: transparent;
 border: none;
 outline: none;
-color: #ffffff;
-font-size: 14px;
-line-height: 1.6;
+color: var(–text);
+font-size: 15px;
+line-height: 1.65;
 resize: none;
-font-family: -apple-system, BlinkMacSystemFont, ‘Segoe UI’, sans-serif;
-caret-color: #1a7fff;
+font-family: -apple-system, BlinkMacSystemFont, ‘SF Pro Text’, sans-serif;
+caret-color: var(–accent);
 overflow-y: auto;
+-webkit-overflow-scrolling: touch;
+/* Prevent iOS from showing its own edit toolbar over our buttons */
+-webkit-user-select: text;
 }
 
 textarea::placeholder {
-color: #7a8299;
+color: var(–muted);
 }
 
-.bottombar {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 8px 20px calc(12px + env(safe-area-inset-bottom)) 20px;
-border-top: 0.5px solid #151c27;
-background-color: #202938;
-}
-
-.btn-delete {
-color: #d9534f;
-font-size: 14px;
-background: none;
-border: none;
-cursor: pointer;
-font-family: inherit;
-font-weight: 400;
-}
-
-.btn-copy, .btn-paste {
-color: #c8cdd8;
-font-size: 14px;
-background: none;
-border: none;
-cursor: pointer;
-font-family: inherit;
-font-weight: 400;
-}
-
-.keyboard-icon {
-display: inline-flex;
+/* ── MODAL ── */
+#typeModal {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.65);
+z-index: 100;
 align-items: center;
 justify-content: center;
+backdrop-filter: blur(4px);
+-webkit-backdrop-filter: blur(4px);
+}
+
+.modal-box {
+background: var(–bar);
+border-radius: 16px;
+padding: 22px;
+width: 88%;
+max-width: 360px;
+box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.modal-title {
+font-size: 15px;
+font-weight: 600;
+margin-bottom: 14px;
+color: var(–text);
+}
+
+.modal-textarea {
+width: 100%;
+height: 100px;
+background: var(–editor);
+border: none;
+border-radius: 10px;
+padding: 10px 12px;
+color: var(–text);
+font-size: 14px;
+resize: none;
+outline: none;
+font-family: inherit;
+}
+
+.modal-row {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-top: 12px;
+}
+
+.modal-label {
+font-size: 13px;
+color: var(–muted);
+}
+
+.modal-input {
+width: 80px;
+background: var(–editor);
+border: none;
+border-radius: 8px;
+padding: 7px 10px;
+color: var(–text);
+font-size: 14px;
+outline: none;
+font-family: inherit;
+}
+
+.modal-buttons {
+display: flex;
+gap: 10px;
+margin-top: 16px;
+}
+
+.modal-btn {
+flex: 1;
+border: none;
+border-radius: 10px;
+padding: 11px;
+font-size: 15px;
+font-weight: 600;
 cursor: pointer;
+font-family: inherit;
+transition: opacity 0.15s;
+}
+.modal-btn:active { opacity: 0.7; }
+.modal-btn-start  { background: var(–accent); color: #fff; }
+.modal-btn-cancel { background: var(–editor); color: var(–muted); }
+
+#countdown {
+text-align: center;
+font-size: 32px;
+font-weight: 200;
+color: var(–accent);
+margin-top: 12px;
+display: none;
+}
+
+/* ── TOAST ── */
+#toast {
+position: fixed;
+bottom: calc(20px + env(safe-area-inset-bottom));
+left: 50%;
+transform: translateX(-50%) translateY(10px);
+background: rgba(255,255,255,0.12);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+color: #fff;
+padding: 8px 18px;
+border-radius: 20px;
+font-size: 13px;
+font-weight: 500;
+opacity: 0;
+transition: opacity 0.2s, transform 0.2s;
+pointer-events: none;
+white-space: nowrap;
+z-index: 200;
+}
+
+#toast.show {
+opacity: 1;
+transform: translateX(-50%) translateY(0);
 }
 </style>
 
 </head>
 <body>
+
+<!-- TOP BAR -->
 
 <div class="topbar">
   <div class="stats">
@@ -217,89 +360,154 @@ cursor: pointer;
   </div>
 </div>
 
-<!-- Модалка автотайпера -->
+<!-- ACTION BAR — выше редактора, чтобы iOS не путал с системными кнопками -->
 
-<div id="typeModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:100; align-items:center; justify-content:center;">
-  <div style="background:#202938; border-radius:14px; padding:20px; width:88%; max-width:360px;">
-    <div style="font-size:14px; font-weight:600; margin-bottom:12px; color:#fff;">Автотайпер</div>
-    <textarea id="typeText" placeholder="Введи текст..." style="width:100%; height:100px; background:#3a4459; border:none; border-radius:8px; padding:10px; color:#fff; font-size:14px; resize:none; outline:none;"></textarea>
-    <div style="display:flex; align-items:center; gap:10px; margin-top:12px;">
-      <label style="font-size:13px; color:#aaa;">WPM</label>
-      <input id="wpmInput" type="number" value="60" min="10" max="600" style="width:70px; background:#3a4459; border:none; border-radius:6px; padding:6px 10px; color:#fff; font-size:14px; outline:none;">
-    </div>
-    <div style="display:flex; gap:10px; margin-top:16px;">
-      <button onclick="startTyping()" style="flex:1; background:#4a9eff; border:none; border-radius:8px; padding:10px; color:#fff; font-size:15px; font-weight:600; cursor:pointer;">Старт</button>
-      <button onclick="closeModal()" style="flex:1; background:#3a4459; border:none; border-radius:8px; padding:10px; color:#aaa; font-size:15px; cursor:pointer;">Отмена</button>
-    </div>
-    <div id="countdown" style="text-align:center; font-size:28px; font-weight:300; color:#4a9eff; margin-top:10px; display:none;"></div>
-  </div>
-</div>
-
-<div class="divider"></div>
-
-<div class="editor-area">
-  <textarea id="editor" placeholder="Enter text here" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
-</div>
-
-<div class="bottombar">
-  <button class="btn-delete" onclick="deleteText()">Delete</button>
-  <button class="btn-copy" onclick="copyText()">Copy</button>
-  <button class="btn-paste" onclick="pasteText()">Paste</button>
+<div class="actionbar">
+  <button class="btn-action btn-delete" id="btnDelete">Delete</button>
+  <button class="btn-action btn-copy"   id="btnCopy">Copy</button>
+  <button class="btn-action btn-paste"  id="btnPaste">Paste</button>
   <span class="keyboard-icon" id="kbIcon">
     <img id="kbImg" src="off.jpg" width="20" height="14" style="display:block;">
   </span>
 </div>
 
+<!-- EDITOR -->
+
+<div class="editor-area">
+  <textarea
+    id="editor"
+    placeholder="Enter text here"
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="off"
+    spellcheck="false"
+  ></textarea>
+</div>
+
+<!-- MODAL автотайпер -->
+
+<div id="typeModal">
+  <div class="modal-box">
+    <div class="modal-title">Автотайпер</div>
+    <textarea id="typeText" class="modal-textarea" placeholder="Введи текст..."></textarea>
+    <div class="modal-row">
+      <label class="modal-label">WPM</label>
+      <input id="wpmInput" class="modal-input" type="number" value="60" min="10" max="600">
+    </div>
+    <div class="modal-buttons">
+      <button class="modal-btn modal-btn-start"  id="btnStart">Старт</button>
+      <button class="modal-btn modal-btn-cancel" id="btnCancel">Отмена</button>
+    </div>
+    <div id="countdown"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+
+<div id="toast"></div>
+
 <script>
-  const editor = document.getElementById('editor');
+  const editor    = document.getElementById('editor');
   const wordCount = document.getElementById('wordCount');
   const charCount = document.getElementById('charCount');
-  const kbIcon = document.getElementById('kbIcon');
-  const kbImg = document.getElementById('kbImg');
-
-  const rings = document.querySelectorAll('.social-icon-wrap');
+  const kbImg     = document.getElementById('kbImg');
+  const toast     = document.getElementById('toast');
+  const rings     = document.querySelectorAll('.social-icon-wrap');
   const CIRCUMFERENCE = 2 * Math.PI * 19;
 
+  // init rings
   rings.forEach(wrap => {
-    const circle = wrap.querySelector('circle.progress');
-    circle.setAttribute('stroke-dasharray', CIRCUMFERENCE);
-    circle.setAttribute('stroke-dashoffset', CIRCUMFERENCE);
+    const c = wrap.querySelector('circle.progress');
+    c.setAttribute('stroke-dasharray', CIRCUMFERENCE);
+    c.setAttribute('stroke-dashoffset', CIRCUMFERENCE);
   });
 
+  // update stats & rings
   editor.addEventListener('input', () => {
     const text = editor.value;
-    const len = text.length;
+    const len  = text.length;
     charCount.textContent = len;
     wordCount.textContent = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
     rings.forEach(wrap => {
-      const limit = parseInt(wrap.dataset.limit);
+      const limit  = parseInt(wrap.dataset.limit);
       const circle = wrap.querySelector('circle.progress');
-      const ratio = Math.min(len / limit, 1);
+      const ratio  = Math.min(len / limit, 1);
       circle.setAttribute('stroke-dashoffset', CIRCUMFERENCE * (1 - ratio));
       circle.classList.toggle('full', ratio >= 1);
     });
   });
 
-  editor.addEventListener('focus', () => { kbIcon.classList.add('active'); kbImg.src = 'on.jpg'; });
-  editor.addEventListener('blur', () => { kbIcon.classList.remove('active'); kbImg.src = 'off.jpg'; });
+  // keyboard icon toggle
+  editor.addEventListener('focus', () => { kbImg.src = 'on.jpg'; });
+  editor.addEventListener('blur',  () => { kbImg.src = 'off.jpg'; });
 
+  // toast helper
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  // action buttons — НЕ внутри textarea, поэтому iOS не показывает свою панель
+  document.getElementById('btnDelete').addEventListener('click', () => {
+    editor.value = '';
+    wordCount.textContent = 0;
+    charCount.textContent = 0;
+    showToast('Cleared');
+  });
+
+  document.getElementById('btnCopy').addEventListener('click', async () => {
+    if (!editor.value) return;
+    try {
+      await navigator.clipboard.writeText(editor.value);
+      showToast('Copied!');
+    } catch(e) {
+      // fallback
+      editor.select();
+      document.execCommand('copy');
+      showToast('Copied!');
+    }
+  });
+
+  document.getElementById('btnPaste').addEventListener('click', async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      editor.value += text;
+      editor.dispatchEvent(new Event('input'));
+      showToast('Pasted!');
+    } catch(e) {
+      showToast('Allow clipboard access');
+    }
+  });
+
+  // LinkedIn double-tap → автотайпер
   let lastTap = 0;
-  document.getElementById('linkedinBtn').addEventListener('click', (e) => {
+  document.getElementById('linkedinBtn').addEventListener('click', e => {
     e.preventDefault();
     const now = Date.now();
-    if (now - lastTap < 350) document.getElementById('typeModal').style.display = 'flex';
+    if (now - lastTap < 350) {
+      document.getElementById('typeModal').style.display = 'flex';
+    }
     lastTap = now;
   });
+
+  // modal
+  document.getElementById('btnCancel').addEventListener('click', closeModal);
+  document.getElementById('btnStart').addEventListener('click', startTyping);
 
   function closeModal() {
     document.getElementById('typeModal').style.display = 'none';
     clearInterval(window._typeInterval);
-    document.getElementById('countdown').style.display = 'none';
+    const cd = document.getElementById('countdown');
+    cd.style.display = 'none';
+    cd.textContent = '';
   }
 
   function startTyping() {
     const text = document.getElementById('typeText').value;
-    const wpm = parseInt(document.getElementById('wpmInput').value) || 60;
+    const wpm  = parseInt(document.getElementById('wpmInput').value) || 60;
     if (!text) return;
     const msPerChar = (60 / (wpm * 5)) * 1000;
     const countdown = document.getElementById('countdown');
@@ -311,7 +519,7 @@ cursor: pointer;
       if (count <= 0) {
         clearInterval(cd);
         countdown.style.display = 'none';
-        document.getElementById('typeModal').style.display = 'none';
+        closeModal();
         editor.value = '';
         editor.focus();
         let i = 0;
@@ -327,36 +535,21 @@ cursor: pointer;
     }, 1000);
   }
 
-  const bottombar = document.querySelector('.bottombar');
-  function adjustForKeyboard() {
-    const viewport = window.visualViewport;
-    if (!viewport) return;
-    const offsetFromBottom = window.innerHeight - viewport.height - viewport.offsetTop;
-    bottombar.style.transform = `translateY(-${Math.max(0, offsetFromBottom)}px)`;
-  }
+  // visual viewport adjustment (keyboard resize)
   if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', adjustForKeyboard);
-    window.visualViewport.addEventListener('scroll', adjustForKeyboard);
+    window.visualViewport.addEventListener('resize', adjustLayout);
+    window.visualViewport.addEventListener('scroll', adjustLayout);
   }
 
-  function deleteText() {
-    editor.value = '';
-    wordCount.textContent = 0;
-    charCount.textContent = 0;
-  }
-
-  function copyText() {
-    navigator.clipboard.writeText(editor.value);
-  }
-
-  async function pasteText() {
-    try {
-      const text = await navigator.clipboard.readText();
-      editor.value += text;
-      editor.dispatchEvent(new Event('input'));
-    } catch(e) {}
+  function adjustLayout() {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    // Push the whole app up by the keyboard height
+    const keyboardHeight = window.innerHeight - vv.height - vv.offsetTop;
+    document.body.style.height = vv.height + 'px';
+    document.body.style.top    = vv.offsetTop + 'px';
   }
 </script>
 
 </body>
-</html>
+</html
